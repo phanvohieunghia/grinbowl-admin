@@ -47,7 +47,7 @@ export default function SignInPage() {
         }}
       >
         <Typography variant="h5" gutterBottom>
-          Grinbowl Admin
+          Grin Bowl Admin
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
           Sign in to continue

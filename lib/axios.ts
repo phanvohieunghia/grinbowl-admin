@@ -1,6 +1,7 @@
 import axios, { AxiosError } from "axios";
 import { toast } from "sonner";
 import { STORAGE_KEYS } from "@/constants/storage";
+import { EVENTS } from "@/constants/events";
 import { clearToken } from "@/lib/token";
 import { ErrorResponse, HttpStatus } from "@/types/api";
 
@@ -28,7 +29,7 @@ api.interceptors.response.use(
 
     if (status === HttpStatus.UNAUTHORIZED) {
       clearToken();
-      window.location.replace("/sign-in");
+      window.dispatchEvent(new Event(EVENTS.AUTH_UNAUTHORIZED));
     } else {
       toast.error(message);
     }

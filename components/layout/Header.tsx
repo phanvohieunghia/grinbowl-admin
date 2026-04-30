@@ -13,8 +13,8 @@ import {
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { SIDEBAR_WIDTH } from "./Sidebar";
-import { STORAGE_KEYS } from "@/constants/storage";
 import { ROUTES } from "@/constants/routes";
+import { clearToken } from "@/lib/token";
 
 export default function Header() {
   const router = useRouter();
@@ -29,7 +29,7 @@ export default function Header() {
   }
 
   function handleLogout() {
-    localStorage.removeItem(STORAGE_KEYS.ACCESS_TOKEN);
+    clearToken();
     router.push(ROUTES.SIGN_IN);
   }
 
